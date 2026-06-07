@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Nebula Ultimate Edition</title>
+<meta name="description" content="Nebula Ultimate - futuristic aesthetic experience">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,sans-serif;background:#050816;color:#fff;overflow-x:hidden}
+canvas{position:fixed;inset:0;z-index:-2}
+.aurora{position:fixed;inset:0;z-index:-1;
+background:
+radial-gradient(circle at 20% 20%,rgba(120,0,255,.25),transparent 30%),
+radial-gradient(circle at 80% 30%,rgba(0,200,255,.2),transparent 30%),
+radial-gradient(circle at 50% 80%,rgba(255,0,120,.15),transparent 30%);
+filter:blur(50px);animation:aurora 10s infinite alternate ease-in-out}
+@keyframes aurora{to{transform:scale(1.15) translateY(-20px)}}
+nav{position:fixed;top:0;width:100%;padding:15px;background:rgba(0,0,0,.4);backdrop-filter:blur(10px);z-index:99;text-align:center}
+nav a{color:white;text-decoration:none;margin:0 10px}
+.hero{height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:20px}
+.hero h1{font-size:clamp(3rem,10vw,7rem);animation:float 4s infinite ease-in-out}
+@keyframes float{50%{transform:translateY(-12px)}}
+.glass{width:min(1100px,92%);margin:30px auto;padding:25px;border-radius:24px;
+background:rgba(255,255,255,.08);backdrop-filter:blur(15px)}
+section{padding:40px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.08);padding:14px;border-radius:18px;transition:.3s}
+.card:hover{transform:translateY(-8px) scale(1.03)}
+img{width:100%;border-radius:12px}
+button{padding:12px 18px;border:none;border-radius:999px;cursor:pointer}
+textarea{width:100%;height:250px;border-radius:12px;padding:12px}
+footer{text-align:center;padding:40px;opacity:.7}
+</style>
+</head>
+<body>
+<canvas id="space"></canvas>
+<div class="aurora"></div>
+
+<nav>
+<a href="#quotes">Quotes</a>
+<a href="#gallery">Gallery</a>
+<a href="#journal">Journal</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<div class="hero">
+<h1>🌌 Nebula Ultimate</h1>
+<p>Galaxy • Aurora • Journal • Inspiration</p>
+</div>
+
+<section id="quotes">
+<div class="glass">
+<h2>🤖 AI Style Quotes</h2>
+<p id="quote">Dreams are maps drawn by the soul.</p><br>
+<button onclick="newQuote()">New Quote</button>
+</div>
+</section>
+
+<section id="gallery">
+<div class="glass">
+<h2>🖼️ Calm Gallery</h2>
+<div class="grid">
+<div class="card"><img src="https://picsum.photos/600/400?nature1"><p>Mountain Serenity</p></div>
+<div class="card"><img src="https://picsum.photos/600/400?nature2"><p>Forest Silence</p></div>
+<div class="card"><img src="https://picsum.photos/600/400?nature3"><p>Ocean Breeze</p></div>
+<div class="card"><img src="https://picsum.photos/600/400?nature4"><p>Morning Light</p></div>
+</div>
+</div>
+</section>
+
+<section id="journal">
+<div class="glass">
+<h2>🔒 Private Journal</h2>
+<p>Stored locally on the device. Cloud E2E encryption requires a backend.</p><br>
+<textarea id="journal"></textarea><br><br>
+<button onclick="saveJournal()">Save</button>
+</div>
+</section>
+
+<section id="contact">
+<div class="glass">
+<h2>📧 Contact</h2>
+<p>Email: starky23675@gamil.com</p>
+<p>Instagram: varyx_heree</p>
+</div>
+</section>
+
+<footer>© Nebula Ultimate</footer>
+
+<script>
+const quotes=[
+"Stars shine brightest in darkness.",
+"The universe rewards curiosity.",
+"Peace is a superpower.",
+"Every ending hides a beginning.",
+"Small steps create great journeys.",
+"Wonder begins where certainty ends."
+];
+function newQuote(){
+quote.textContent=quotes[Math.floor(Math.random()*quotes.length)];
+}
+function saveJournal(){
+localStorage.setItem("nebula_journal",journal.value);
+alert("Saved locally");
+}
+journal.value=localStorage.getItem("nebula_journal")||"";
+
+// starfield
+const c=document.getElementById('space');
+const x=c.getContext('2d');
+function rs(){c.width=innerWidth;c.height=innerHeight}
+rs(); addEventListener('resize',rs);
+const stars=Array.from({length:300},()=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,r:Math.random()*2,v:Math.random()*0.5+0.1}));
+(function anim(){
+x.clearRect(0,0,c.width,c.height);
+x.fillStyle='white';
+for(const s of stars){
+x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fill();
+s.y+=s.v;if(s.y>c.height)s.y=0;
+}
+requestAnimationFrame(anim);
+})();
+</script>
+</body>
+</html>
